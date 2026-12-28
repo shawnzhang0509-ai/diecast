@@ -146,7 +146,7 @@ export default function Footer() {
         <GivingLine />
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-driftae-gold/20 pt-8 sm:flex-row">
-          <p className="text-[12px] text-driftae-muted">© 2026 DRIFTAE. All rights reserved.</p>
+          <p className="text-[12px] text-driftae-muted">© 2026 DRIFTAE, a trading name of Proton Tech Limited, Auckland. All rights reserved.</p>
           <div className="flex gap-6">
             <a
               href="/privacy.html"

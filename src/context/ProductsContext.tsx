@@ -23,7 +23,7 @@ const linksUrl =
 const feedUrl =
   import.meta.env.VITE_STOREFRONT_FEED_URL?.trim() || 'https://ledger-nu-ruddy.vercel.app/api/storefront';
 
-type FeedFile = { products?: Record<string, { price?: number; listingId?: string }> };
+type FeedFile = { products?: Record<string, { price?: number; sitePrice?: number; listingId?: string }> };
 
 async function fetchJson<T>(url: string, timeoutMs: number): Promise<T | null> {
   try {
@@ -41,7 +41,8 @@ function mergeLinks(staticLinks: TrademeLinksFile, feed: FeedFile | null): Trade
   for (const id of new Set([...Object.keys(staticLinks), ...Object.keys(feed.products)])) {
     const live = feed.products[id];
     const price = live?.price ?? staticLinks[id]?.price;
-    out[id] = { ...(price ? { price } : {}), ...(live?.listingId ? { listingId: live.listingId } : {}) };
+    out[id] = { ...(price ? { price } : {}), ...(live?.sitePrice ? { sitePrice: live.sitePrice } : {}),
+      ...(live?.listingId ? { listingId: live.listingId } : {}) };
   }
   return out;
 }

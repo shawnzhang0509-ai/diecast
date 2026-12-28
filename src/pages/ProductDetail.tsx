@@ -155,6 +155,13 @@ export default function ProductDetail() {
               <p className="font-display text-[28px] font-normal text-driftae-gold">
                 {formatPrice(product.price)}
               </p>
+              {product.tradeMePrice != null && product.tradeMePrice > product.price && (
+                <p className="mt-1 font-body text-[13px] text-driftae-muted">
+                  {formatPrice(product.tradeMePrice)} on Trade Me ·{' '}
+                  <b className="text-driftae-white">save {formatPrice(product.tradeMePrice - product.price)} here</b>: no
+                  marketplace fees when you buy direct, so we pass it on.
+                </p>
+              )}
             </div>
 
             <ShippingEstimate price={product.price} />
@@ -182,7 +189,11 @@ export default function ProductDetail() {
             )}
 
             <div className="mt-8">
-              {product.trademeUrl ? (
+              {product.buyHere ? (
+                <Link to={`/checkout/${product.id}`} className="btn-gold flex w-full items-center justify-center gap-2 py-4">
+                  Buy now · {formatPrice(product.price)}
+                </Link>
+              ) : product.trademeUrl ? (
                 <a
                   href={product.trademeUrl}
                   target="_blank"
@@ -203,8 +214,19 @@ export default function ProductDetail() {
                   Message us to buy
                 </a>
               )}
+              {product.buyHere && product.trademeUrl && (
+                <a
+                  href={product.trademeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 flex items-center justify-center gap-2 border border-driftae-border py-3 font-body text-[12px] font-medium uppercase tracking-[0.1em] text-driftae-white transition-colors duration-200 hover:border-driftae-gold"
+                >
+                  Or buy on Trade Me{product.tradeMePrice ? ` · ${formatPrice(product.tradeMePrice)}` : ''}
+                  <ExternalLink size={14} strokeWidth={1.5} />
+                </a>
+              )}
               <div className="mt-3 grid grid-cols-2 gap-3">
-                {product.trademeUrl && (
+                {(product.trademeUrl || product.buyHere) && (
                   <a
                     href={messengerUrlFor(product.id)}
                     target="_blank"
@@ -217,14 +239,16 @@ export default function ProductDetail() {
                 )}
                 <a
                   href={mailtoFor(`Enquiry: ${product.name}`)}
-                  className={`flex items-center justify-center gap-2 border border-driftae-border py-3 font-body text-[12px] font-medium uppercase tracking-[0.1em] text-driftae-white transition-colors duration-200 hover:border-driftae-gold ${product.trademeUrl ? '' : 'col-span-2'}`}
+                  className={`flex items-center justify-center gap-2 border border-driftae-border py-3 font-body text-[12px] font-medium uppercase tracking-[0.1em] text-driftae-white transition-colors duration-200 hover:border-driftae-gold ${product.trademeUrl || product.buyHere ? '' : 'col-span-2'}`}
                 >
                   <Mail size={14} strokeWidth={1.5} />
                   Email us
                 </a>
               </div>
               <p className="mt-3 font-body text-[12px] leading-relaxed text-driftae-muted">
-                {product.trademeUrl
+                {product.buyHere
+                  ? `Sold by DRIFTAE (Proton Tech Limited, Auckland). Pay by bank transfer; we order your model in as soon as the payment arrives. Brand new in original packaging, tracked courier NZ-wide, usually 2–3 weeks: order today and it arrives by ${arrivesBy()}.`
+                  : product.trademeUrl
                   ? `Sold by DRIFTAE: checkout runs on our own Trade Me store (Trade Me seller fei13, with Trade Me buyer protection). Brand new in original packaging. Delivered NZ-wide, usually 2–3 weeks after your order is confirmed: order today and it arrives by ${arrivesBy()}.`
                   : 'Not listed on Trade Me right now — message us and we’ll confirm availability, price and delivery time.'}
               </p>

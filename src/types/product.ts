@@ -20,6 +20,10 @@ export interface Product {
   /** Resolved at runtime from trademe-links.json (changes when you relist). */
   trademeUrl?: string;
   trademeListingId?: string;
+  /** Buyable on this site (bank transfer); then `price` is the site price. */
+  buyHere?: boolean;
+  /** The Trade Me price while the car is live there, to show the saving. */
+  tradeMePrice?: number;
 }
 
 export interface ProductsCatalog {

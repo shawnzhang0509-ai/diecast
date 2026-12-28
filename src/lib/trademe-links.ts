@@ -6,6 +6,8 @@ export type TrademeLinkEntry = {
   /** Paste full URL after relist; prefer listingId long term. */
   trademeUrl?: string;
   price?: number;
+  /** What this site sells it for (ledger /api/storefront: Trade Me price less the site discount); absent = not buyable here. */
+  sitePrice?: number;
   status?: Product['status'];
   sold?: boolean;
 };
@@ -42,11 +44,14 @@ export function applyTrademeLinks(products: Product[], links: TrademeLinksFile):
 
     const trademeUrl = resolveTrademeUrl(link);
     const status = link.sold ? ('sale' as const) : link.status ?? p.status;
-    const price = typeof link.price === 'number' ? link.price : p.price;
+    const tm = typeof link.price === 'number' ? link.price : p.price;
+    const site = typeof link.sitePrice === 'number' && !link.sold ? link.sitePrice : undefined;
 
     return {
       ...p,
-      price,
+      price: site ?? tm,
+      buyHere: site != null,
+      tradeMePrice: site != null && trademeUrl ? tm : undefined,
       status,
       trademeUrl,
       trademeListingId:

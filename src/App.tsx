@@ -12,6 +12,7 @@ import ReturnsPage from './pages/ReturnsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TikTokCallbackPage from './pages/TikTokCallbackPage';
 import TermsPage from './pages/TermsPage';
+import CheckoutPage from './pages/CheckoutPage';
 import GiveawayPage from './pages/GiveawayPage';
 import NotFound from './pages/NotFound';
 import { ProductsProvider } from './context/ProductsContext';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/tiktok-callback" element={<TikTokCallbackPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/checkout/:id" element={<CheckoutPage />} />
           <Route path="/giveaway" element={<GiveawayPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
