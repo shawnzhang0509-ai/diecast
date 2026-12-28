@@ -120,10 +120,15 @@ export function pickNewArrivals(products: Product[], limit = 8): Product[] {
     .slice(0, limit);
 }
 
-/** Buyable now (live on Trade Me) first, then the rest. */
+/** Can be bought right now: here, or on Trade Me. */
+export function canBuyNow(product: Product): boolean {
+  return Boolean(product.buyHere || product.trademeUrl);
+}
+
+/** Buyable now first, then the rest. */
 export function pickMarqueeProducts(products: Product[], limit = 12): Product[] {
-  const live = products.filter((p) => p.trademeUrl);
-  const rest = products.filter((p) => !p.trademeUrl);
+  const live = products.filter(canBuyNow);
+  const rest = products.filter((p) => !canBuyNow(p));
   return [...live, ...rest].slice(0, limit);
 }
 

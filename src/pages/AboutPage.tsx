@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Logo from '../components/Logo';
 import { usePageTitle } from '../hooks/use-page-title';
-import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, MESSENGER_URL, TRADEME_SHOP_URL } from '@/config/site-links';
+import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, MESSENGER_URL } from '@/config/site-links';
 import { SHIPPING_ZONES, formatNzd } from '@/config/shipping';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -153,7 +153,7 @@ export default function AboutPage() {
           title="Honest Listings"
           paragraphs={[
             'Each model page shows the real photos, the maker, the scale and what opens or steers, so you know exactly what you are getting.',
-            'Most of our range is also on Trade Me, where you can buy with Trade Me\'s buyer protection. If a model is not listed right now, message us and we will confirm price and availability.',
+            'You buy direct from us, right here. If a model has no Buy now button, message us and we will confirm price and availability.',
           ]}
           image="/social/mcrae-555-rear.jpg"
           imageLeft={true}
@@ -195,17 +195,8 @@ export default function AboutPage() {
           <h2 className="font-display text-[28px] font-light text-driftae-white">FAQ</h2>
           <ul className="mt-6 max-w-[720px] space-y-4 font-body text-[14px] leading-relaxed text-driftae-muted">
             <li>
-              <strong className="text-driftae-white">Where do I buy?</strong> — Many items are listed
-              on our{' '}
-              <a
-                href={TRADEME_SHOP_URL}
-                className="text-driftae-gold hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Trade Me shop
-              </a>
-               — each model page has a &quot;Buy on Trade Me&quot; button when it&apos;s listed. Otherwise, message us.
+              <strong className="text-driftae-white">Where do I buy?</strong> — Right here: press Buy now on the model page and
+              pay by bank transfer to Proton Tech Limited. No Buy now button? Message us.
             </li>
             <li>
               <strong className="text-driftae-white">Are they new?</strong> — Yes, every model is brand
