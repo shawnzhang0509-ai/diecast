@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Facebook, Instagram, MessageCircle, Menu, X } from 'lucide-react';
 import Logo from './Logo';
-import { FACEBOOK_URL, INSTAGRAM_URL, MESSENGER_URL, TRADEME_SHOP_URL } from '@/config/site-links';
+import { FACEBOOK_URL, INSTAGRAM_URL, MESSENGER_URL } from '@/config/site-links';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -58,14 +58,6 @@ export default function Navigation() {
 
         <div className="hidden items-center gap-5 md:flex">
           <a
-            href={TRADEME_SHOP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-display text-[12px] uppercase tracking-[0.08em] text-driftae-gold transition-colors duration-200 hover:text-driftae-white"
-          >
-            Trade Me Shop
-          </a>
-          <a
             href={MESSENGER_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -116,14 +108,6 @@ export default function Navigation() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={TRADEME_SHOP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-display text-lg uppercase tracking-[0.08em] text-driftae-gold"
-            >
-              Trade Me Shop
-            </a>
             <a
               href={MESSENGER_URL}
               target="_blank"

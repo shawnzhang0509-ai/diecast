@@ -82,7 +82,8 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
         if (trademeLinksEnabled) {
           const [linksRaw, feed] = await Promise.all([
             fetchJson<TrademeLinksFile>(linksUrl, 5000),
-            fetchJson<FeedFile>(feedUrl, 3000),
+            // Without the feed a car shows its Trade Me price and no checkout here, so give a slow connection time.
+            fetchJson<FeedFile>(feedUrl, 8000),
           ]);
           base = applyTrademeLinks(base, mergeLinks(stripMetaKeys(linksRaw ?? {}), feed));
         }

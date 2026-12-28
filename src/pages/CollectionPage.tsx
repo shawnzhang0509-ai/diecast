@@ -5,6 +5,7 @@ import { useProducts } from '../context/ProductsContext';
 import { extractMarque, formatPrice, productMetaLine } from '../data/products';
 import type { Product } from '../data/products';
 import ProductImage from '../components/ProductImage';
+import { canBuyNow } from '@/lib/product-utils';
 import { usePageTitle } from '../hooks/use-page-title';
 import { MESSENGER_URL } from '@/config/site-links';
 
@@ -95,7 +96,7 @@ export default function CollectionPage() {
         (!maker || makerOf(p) === maker) &&
         (!era || eraOf(p) === era) &&
         (!band || (p.price > 0 && band.test(p.price))) &&
-        (!buyNow || Boolean(p.trademeUrl)),
+        (!buyNow || canBuyNow(p)),
     );
     const priced = (p: Product, dir: 1 | -1) => (p.price > 0 ? p.price * dir : Infinity);
     const year = (p: Product, dir: 1 | -1) => (yearOf(p) ?? Infinity * dir) * dir;
@@ -141,7 +142,7 @@ export default function CollectionPage() {
           <FilterSelect label="Price" value={price} onChange={(v) => set('price', v)}
             options={[{ value: '', label: 'Any price' }, ...options.prices.map((b) => ({ value: b.id, label: b.label }))]} />
           <FilterSelect label="Availability" value={buyNow ? '1' : ''} onChange={(v) => set('buy', v)}
-            options={[{ value: '', label: 'All models' }, { value: '1', label: 'Buy now on Trade Me' }]} />
+            options={[{ value: '', label: 'All models' }, { value: '1', label: 'Buy now' }]} />
           <FilterSelect label="Sort" value={sort} onChange={(v) => set('sort', v)}
             options={SORTS.map((s) => ({ value: s.id, label: s.label }))} />
         </div>

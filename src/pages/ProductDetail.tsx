@@ -214,17 +214,6 @@ export default function ProductDetail() {
                   Message us to buy
                 </a>
               )}
-              {product.buyHere && product.trademeUrl && (
-                <a
-                  href={product.trademeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 flex items-center justify-center gap-2 border border-driftae-border py-3 font-body text-[12px] font-medium uppercase tracking-[0.1em] text-driftae-white transition-colors duration-200 hover:border-driftae-gold"
-                >
-                  Or buy on Trade Me{product.tradeMePrice ? ` · ${formatPrice(product.tradeMePrice)}` : ''}
-                  <ExternalLink size={14} strokeWidth={1.5} />
-                </a>
-              )}
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {(product.trademeUrl || product.buyHere) && (
                   <a
@@ -250,8 +239,17 @@ export default function ProductDetail() {
                   ? `Sold by DRIFTAE (Proton Tech Limited, Auckland). Pay by bank transfer; we order your model in as soon as the payment arrives. Brand new in original packaging, tracked courier NZ-wide, usually 2–3 weeks: order today and it arrives by ${arrivesBy()}.`
                   : product.trademeUrl
                   ? `Sold by DRIFTAE: checkout runs on our own Trade Me store (Trade Me seller fei13, with Trade Me buyer protection). Brand new in original packaging. Delivered NZ-wide, usually 2–3 weeks after your order is confirmed: order today and it arrives by ${arrivesBy()}.`
-                  : 'Not listed on Trade Me right now — message us and we’ll confirm availability, price and delivery time.'}
+                  : 'Message us and we’ll confirm availability, price and delivery time.'}
               </p>
+              {product.buyHere && product.trademeUrl && (
+                <p className="mt-2 font-body text-[12px] text-driftae-muted">
+                  Also listed on{' '}
+                  <a href={product.trademeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-driftae-white">
+                    Trade Me
+                  </a>
+                  .
+                </p>
+              )}
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4">

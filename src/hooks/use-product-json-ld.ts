@@ -3,10 +3,11 @@ import type { Product } from '../types/product';
 import { SITE_URL } from '@/config/site-links';
 import { SHIPPING_ZONES } from '@/config/shipping';
 import { DELIVERY_DAYS } from '@/config/delivery';
+import { canBuyNow } from '@/lib/product-utils';
 
 /**
  * schema.org Product data for search engines (Google reads JSON-LD added by script). An offer only when the model has
- * a price and can be bought (a live Trade Me listing): made to order, so BackOrder, with our courier rates and the
+ * a price and can be bought (here or on Trade Me): made to order, so BackOrder, with our courier rates and the
  * 2–3 week delivery time.
  */
 export function useProductJsonLd(product?: Product) {
@@ -21,7 +22,7 @@ export function useProductJsonLd(product?: Product) {
       image: (product.images?.length ? product.images : [product.image]).slice(0, 6),
       description: product.description,
       brand: { '@type': 'Brand', name: product.brandShort || product.brand },
-      ...(product.price > 0 && product.trademeUrl
+      ...(product.price > 0 && canBuyNow(product)
         ? {
             offers: {
               '@type': 'Offer',
