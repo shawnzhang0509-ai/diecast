@@ -16,9 +16,11 @@ import CheckoutPage from './pages/CheckoutPage';
 import GiveawayPage from './pages/GiveawayPage';
 import NotFound from './pages/NotFound';
 import { ProductsProvider } from './context/ProductsContext';
+import { usePageSeen } from './lib/visits';
 
 export default function App() {
   const location = useLocation();
+  usePageSeen(location.pathname);
 
   useEffect(() => {
     if (location.hash) {

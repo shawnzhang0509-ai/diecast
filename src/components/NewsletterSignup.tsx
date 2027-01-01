@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { seen } from '../lib/visits';
 
 // Email list sign-up → ledger /api/subscribe, which mails a confirmation link (owner 2026-11-24); the link lands
 // on the home page with ?subscribed=… (SubscribedNotice). The tick box is the consent (NZ Unsolicited Electronic Messages Act);
@@ -32,6 +33,7 @@ export default function NewsletterSignup() {
         throw new Error(body.error || 'Please try again later.');
       }
       setState('done');
+      seen({ act: '订阅邮件' });
     } catch (err) {
       setState('error');
       setError(err instanceof Error ? err.message : 'Please try again later.');
