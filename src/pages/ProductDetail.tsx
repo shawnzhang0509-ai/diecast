@@ -13,6 +13,7 @@ import { mailtoFor, messengerUrlFor } from '@/config/site-links';
 import { usePageTitle } from '../hooks/use-page-title';
 import { useProductJsonLd } from '../hooks/use-product-json-ld';
 import { arrivesBy } from '@/config/delivery';
+import { seen } from '../lib/visits';
 
 function RelatedCard({ product }: { product: Product }) {
   return (
@@ -40,6 +41,11 @@ export default function ProductDetail() {
   const pageRef = useRef<HTMLDivElement>(null);
   usePageTitle(product?.name ?? (loading ? undefined : 'Model not found'));
   useProductJsonLd(product);
+  const name = product?.name;
+
+  useEffect(() => {
+    if (name) seen({ page: name });
+  }, [name]);
 
   useEffect(() => {
     if (!product) return;

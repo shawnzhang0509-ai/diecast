@@ -5,6 +5,7 @@ import ProductImage from '../components/ProductImage';
 import { formatPrice } from '../data/products';
 import { SHIPPING_ZONES, formatNzd } from '@/config/shipping';
 import { usePageTitle } from '../hooks/use-page-title';
+import { seen } from '../lib/visits';
 
 // Buy direct (owner 2026-12-28: 网站比 Trade Me 便宜 6 块钱, no success fee): the visitor leaves name, email, address and
 // area; the ledger works out the price (/api/site-order, never this page's number) and answers with the bank details.
@@ -52,6 +53,7 @@ export default function CheckoutPage() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ref) throw new Error(body.error || 'Please try again later.');
       setPlaced(body as Placed);
+      seen({ act: '下单成功' });
       window.scrollTo(0, 0);
     } catch (err) {
       setState('error');
