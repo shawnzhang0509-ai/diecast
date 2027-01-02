@@ -2169,6 +2169,37 @@
         "marque:Mercedes-Benz",
         "mercedes-benz"
       ]
+    },
+    {
+      "id": "sun-star-mercedes-benz-350-sl-r107-cream",
+      "name": "Sun Star Mercedes-Benz 350 SL R107 Cream",
+      "brand": "Sun Star",
+      "brandShort": "Sun Star",
+      "year": "",
+      "mileage": "",
+      "price": 0,
+      "image": "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/d803fa8b-667a-4508-b94f-c6c6e7c37395.jpg",
+      "images": [
+        "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/d803fa8b-667a-4508-b94f-c6c6e7c37395.jpg",
+        "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/9188def8-0784-483e-8a57-0c25aa2e1529.jpg",
+        "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/b6db6722-f764-4d00-adeb-0e7c3f5ba026.jpg",
+        "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/9d730ced-d9fa-4654-bc8b-9466f094e887.jpg",
+        "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/d786fa65-a421-42b7-8b60-c74bf173485a.jpg",
+        "https://pub-7deca3383c7c456a973f05394a5584be.r2.dev/uploads/2026-12-08/ss-mercedes-350sl-r107-cream/16ee01cd-e3ee-4e20-bf43-c17653cca01c.jpg"
+      ],
+      "status": "instock",
+      "description": "The R107 took over from the Pagoda in 1971 and stayed in production for 18 years. The 350 SL was one of the first V8-powered SLs. This one is cream with a tan interior, chrome trim, and the hardtop on.\n\nBoth doors, the bonnet and the boot open. Inside there are separate seats, a dashboard with dials, and door panels in the same tan, and the engine is modelled under the bonnet.\n\n--Model Features--\nBrand: Sun Star\nScale: 1:18\nModel: Mercedes-Benz 350 SL (R107)\nColour: Cream, tan interior\nOpening: two doors, bonnet and boot\n\nBrand new in the original packaging. Estimated delivery: approximately 2-3 weeks after order confirmation.\n\nQuestions are always welcome-we're happy to help.",
+      "specs": {
+        "Model": "Mercedes-Benz 350 SL R107",
+        "Brand": "Sun Star",
+        "Scale": "1:18"
+      },
+      "marque": "Mercedes-Benz",
+      "vehicleModel": "350 SL R107",
+      "tags": [
+        "marque:Mercedes-Benz",
+        "mercedes-benz"
+      ]
     }
   ]
 }
